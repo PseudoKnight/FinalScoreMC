@@ -187,7 +187,7 @@ proc _generate(@dungeonType, @region, @world, @seed, @callback, @debug = false) 
 	if(array_contains(get_bars(), 'gen'.@region)) {
 		remove_bar('gen'.@region);
 	}
-	create_bar('gen'.@region, array(title: 'Generating '.@dungeonType.if(array_size(@options['floors']) > 1, ' floor 1'), percent: 0.0));
+	create_bar('gen'.@region, array(title: '', percent: 0.0));
 	foreach(@p in all_players(@world)) {
 		bar_add_player('gen'.@region, @p);
 	}
@@ -256,7 +256,7 @@ proc _generate(@dungeonType, @region, @world, @seed, @callback, @debug = false) 
 
 			queue_push(iclosure(
 				@bar = 'gen'.@region,
-				@title = 'Planning '.@dungeonType.' floor '.(@floor + 1),
+				@title = 'Planning floor '.(@floor + 1),
 				@pos1 = array(@regionMinX, @groundY, @regionMinZ),
 				@pos2 = array(@regionMaxX, @groundY + @maxRoomHeight, @regionMaxZ),
 				@isDebugMode = @debug,
@@ -1247,8 +1247,8 @@ proc _generate(@dungeonType, @region, @world, @seed, @callback, @debug = false) 
 					if(@chunk) {
 						queue_push(iclosure(
 							@bar = 'gen'.@region,
-							@title = 'Placing '.@dungeonType.' floor '.(@floor + 1),
-							@percent = double(++@chunkCount[0] / @maxChunks)
+							@title = 'Placing chunks '.(++@chunkCount[0]).' / '.@maxChunks,
+							@percent = double(+@chunkCount[0] / @maxChunks) / 2
 						){
 							update_bar(@bar, array(title: @title, percent: @percent));
 						}, 'generator');
@@ -1264,13 +1264,6 @@ proc _generate(@dungeonType, @region, @world, @seed, @callback, @debug = false) 
 				}
 			}
 			@chunk = null;
-
-			queue_push(iclosure(
-				@bar = 'gen'.@region,
-				@title = 'Decorating '.@dungeonType.' floor '.(@floor + 1)
-			){
-				update_bar(@bar, @title);
-			}, 'generator');
 
 			// Populate rooms
 			@chestArray = array();
@@ -1328,6 +1321,10 @@ proc _generate(@dungeonType, @region, @world, @seed, @callback, @debug = false) 
 						sk_pos1(player(), array(@roomX, @roomY, @roomZ));
 						sk_pos2(player(), array(@roomX + @roomWidth, @roomY + @roomHeight, @roomZ + @roomLength));
 					}
+
+					update_bar('gen'.@region, array(
+						title: 'Decorating rooms '.(@i + 1).' / '.array_size(@rooms),
+						percent: 0.5 + (@i / array_size(@rooms) / 2)));
 
 					if(@roomData['overhead']) {
 						@loc = array(
@@ -1873,9 +1870,8 @@ proc _generate(@dungeonType, @region, @world, @seed, @callback, @debug = false) 
 		}
 
 		// finished generation
+		@cleanUp();
 		queue_push(closure(){
-			@cleanUp();
-
 			if(is_closure(@callback)) {
 				// find an end col and row that is not in a column
 				for(@c = 0, @c < @exitRoom['width'], @c++) {
