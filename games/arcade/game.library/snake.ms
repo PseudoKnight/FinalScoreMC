@@ -30,22 +30,23 @@ proc _load_arcade_game(@itemFrameId) {
 
 	// get origin position and rotation based on item frame location
 	@origin = entity_loc(@itemFrameId);
+	@origin['y'] += 0.445;
 	switch(get_hanging_direction(@itemFrameId)) {
 		case 'NORTH':
-			@origin['y'] += 0.445;
 			@origin['x'] += 0.46;
+			@origin['z'] += 0.022;
 			@origin['yaw'] = 180;
 		case 'EAST':
-			@origin['y'] += 0.445;
 			@origin['z'] += 0.46;
+			@origin['x'] -= 0.022;
 			@origin['yaw'] = 270;
 		case 'SOUTH':
-			@origin['y'] += 0.445;
 			@origin['x'] -= 0.46;
+			@origin['z'] -= 0.022;
 			@origin['yaw'] = 0;
 		case 'WEST':
-			@origin['y'] += 0.445;
 			@origin['z'] -= 0.46;
+			@origin['x'] += 0.022;
 			@origin['yaw'] = 90;
 		default:
 			return();
@@ -114,7 +115,7 @@ proc _load_arcade_game(@itemFrameId) {
 				translation: array(
 					x: 0.86,
 					y: -0.08,
-					z: 0.02))));
+					z: 0.001))));
 		set_entity_spec(@e, array(
 			text: ' 0',
 			bgcolor: @transparentColor));
@@ -171,7 +172,11 @@ proc _load_arcade_game(@itemFrameId) {
 						scale: array(
 							x: 0.4,
 							y: 0.4,
-							z: 0))));
+							z: 0),
+						translation: array(
+							x: 0,
+							y: 0,
+							z: -0.021))));
 				set_entity_spec(@e, array(
 					text: color('BOLD').'GAME OVER\n\n\n',
 					bgcolor: @transparentColor));
@@ -226,7 +231,7 @@ proc _load_arcade_game(@itemFrameId) {
 								translation: array(
 									x: -0.2,
 									y: -0.35,
-									z: 0.0))));
+									z: -0.021))));
 						set_entity_spec(@e, array(
 							bgcolor: @transparentColor));
 					})[0];
@@ -246,7 +251,7 @@ proc _load_arcade_game(@itemFrameId) {
 										translation: array(
 											x: 0.2,
 											y: -0.35,
-											z: 0.0))));
+											z: -0.021))));
 								set_entity_spec(@e, array(
 									bgcolor: @transparentColor));
 							})[0];
