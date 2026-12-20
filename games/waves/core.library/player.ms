@@ -1,4 +1,10 @@
 proc _waves_add_player(@player, @waves) {
+	if(pworld(@player) !== @waves['world']) {
+		return(false);
+	}
+	if(!array_contains(sk_current_regions(@player), @waves['region'])) {
+		return(false);
+	}
 	if(phealth(@player) == 0) {
 		return(false);
 	}

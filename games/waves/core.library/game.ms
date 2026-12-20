@@ -55,9 +55,7 @@ proc _waves_start(@waves) {
 	}
 
 	foreach(@p in all_players(@world)) {
-		if(array_contains(sk_current_regions(@p), @region)) {
-			_waves_add_player(@p, @waves);
-		}
+		_waves_add_player(@p, @waves);
 	}
 
 	sk_region_flag(@world, @region, 'mob-spawning', 'allow');

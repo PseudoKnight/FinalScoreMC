@@ -47,10 +47,14 @@ proc _bind_events(@waves) {
 					_waves_remove_player(player(), @waves);
 				}
 			} else if(@to && !array_contains(@waves['players'], player())) {
-				if(!_waves_add_player(player(), @waves)) {
+				if(_pbusy()) {
 					cancel();
-				} else if(@waves['wave'] > 1) {
-					set_pmode('SPECTATOR');
+				} else {
+					set_timeout(50, closure() {
+						if(_waves_add_player(player(), @waves) && @waves['wave'] > 1) {
+							set_pmode('SPECTATOR');
+						}
+					});
 				}
 			}
 		}
