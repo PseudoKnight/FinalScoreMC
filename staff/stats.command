@@ -7,9 +7,9 @@ register_command('stats', array(
 		@type = array_get(@args, 0, 'advancements');
 		@total = 0;
 		if(@type === 'advancements') {
-			@total = 126; // 26.2
+			@total = 127; // 26.4
 		} else if(@type === 'recipes') {
-			@total = 1740; // 26.3
+			@total = 1792; // 26.4
 		} else {
 			return(false);
 		}

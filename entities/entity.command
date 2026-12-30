@@ -111,7 +111,7 @@ proc _entity_tabcompleter(@typeCompletions = @entityTypes, @attributeCompletions
 				'<<wither_skull': array('charged', 'direction'),
 				'<<wolf': array('angry', 'color', 'interested', 'sitting', 'type'),
 				'<<zoglin': array('baby'),
-				'<<zombie|drowned|husk': array('baby', 'breakdoors'),
+				'<<zombie|drowned|husk|frostbite': array('baby', 'breakdoors'),
 				'<<zombie_villager': array('baby', 'profession', 'breakdoors'),
 				'<<zombified_piglin ': array('anger', 'angry', 'baby', 'breakdoors'))),
 		array('<<attribute': array('reset', '<value>'),

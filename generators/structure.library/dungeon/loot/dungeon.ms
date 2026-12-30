@@ -326,6 +326,8 @@ proc _get_barrel_loot(@floor, @random, @bonus = 1.0, @loot = array(
 					);
 					if(@item['name'] === 'SPLASH_POTION') {
 						@potionTypes = array_merge(@potionTypes, array(
+							'FREEZING',
+							'LONG_FREEZING',
 							'SLOWNESS',
 							'LONG_SLOWNESS',
 							'STRONG_SLOWNESS',

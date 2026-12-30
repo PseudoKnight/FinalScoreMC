@@ -116,6 +116,7 @@ bind('target_player', null, array(mobtype: 'ZOMBIE'), @event, @day, @passive = a
 	'ENDERMAN',
 	'ENDERMITE',
 	'EVOKER',
+	'FROSTBITE',
 	'GUARDIAN',
 	'HOGLIN',
 	'HUSK',

@@ -6,7 +6,7 @@ proc _load_mob(@waves) {
 			die();
 		}
 		@loc = location_shift(ploc(@player), 'up', 2);
-		spawn_particle(@loc, array(particle: 'SNOWBALL', count: 20, xoffset: 0.5, yoffset: 1, zoffset: 0.5));
+		spawn_particle(@loc, array(particle: 'ITEM_CRACK', item: 'SNOWBALL', speed: 0.07, count: 20, xoffset: 0.5, yoffset: 1, zoffset: 0.5));
 		play_sound(@loc, array(sound: 'BLOCK_SNOW_BREAK', pitch: 0.5));
 		play_sound(@loc, array(sound: 'BLOCK_SNOW_BREAK', pitch: 1));
 		play_sound(@loc, array(sound: 'BLOCK_SNOW_BREAK', pitch: 2));
